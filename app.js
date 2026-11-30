@@ -19,7 +19,7 @@ const totalRemainingInput = document.querySelector('.total-remaining');
 const footer = document.querySelector('footer');
 const viewportWidth = document.querySelector('#viewport-width');
 
-const mobileViewport = window.matchMedia('(max-width: 3397px)');
+const mobileViewport = window.matchMedia('(max-width: 397px)');
 
 function updateViewportWidth(){
     viewportWidth.textContent = `Window width: ${window.innerWidth}px`;

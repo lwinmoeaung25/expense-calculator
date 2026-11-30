@@ -244,7 +244,6 @@ span{
     border:0;
     outline:0;
     color:var(--primary-deep);
-    background-color:transparent;
     border-radius:7px;
     padding:8px 14px;
     margin-top:7px;
@@ -255,7 +254,7 @@ span{
 }
 
 .add-expense-button:hover{
-    background-color:#fde2ec;
+    background-color:#fcdce8;
 }
 
 .sDiv input{
@@ -325,7 +324,7 @@ span{
         padding-right:12px !important;
     }
     .second .category:nth-child(3){
-        padding-top:6px !important;
+        padding-top:9px !important;
         padding-left:12px !important;
     }
     .save .expense-list .circle-button{
