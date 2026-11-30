@@ -1,3 +1,6 @@
+const loadingScreen = document.getElementById('load');
+const mainScreen = document.getElementById('main');
+
 const originalAmountInput  = document.querySelector('.original-amount');
 const originalAmountButton = document.getElementById('first-circle');
 const warningText = document.querySelector('.warning-text');
@@ -27,6 +30,12 @@ window.addEventListener('resize', updateViewportWidth);
 
 let allocations = [];
 loadData();
+
+setTimeout(() => {
+    loadingScreen.style.opacity = 0;
+    loadingScreen.style.display = 'none';
+    mainScreen.style.opacity = 1;
+}, 1450);
 
 liveFormatted(originalAmountInput);
 spentInputs.forEach((input) => {
