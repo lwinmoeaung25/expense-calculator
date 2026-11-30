@@ -35,7 +35,7 @@ setTimeout(() => {
     loadingScreen.style.opacity = 0;
     loadingScreen.style.display = 'none';
     mainScreen.style.opacity = 1;
-}, 1450);
+}, 1500);
 
 liveFormatted(originalAmountInput);
 spentInputs.forEach((input) => {

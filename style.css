@@ -34,7 +34,8 @@ body{
     background:linear-gradient(to top, #f9f2f4, #fef7f4, #f9f0f4e6);
     color:var(--text);
     max-height:100vh;
-    overflow-x:auto;
+    overflow-x:hidden;
+    overflow-y:auto;
 }
 
 #viewport-width{
@@ -419,6 +420,9 @@ span{
     }
     .footer > div > p:nth-child(2){
         font-size:large !important;
+    }
+    .line{
+        height:1px;
     }
     footer{
         position:sticky;
