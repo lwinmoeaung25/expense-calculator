@@ -14,8 +14,16 @@ const totalSpentInput = document.querySelector('.total-spent');
 const totalRemainingInput = document.querySelector('.total-remaining');
 
 const footer = document.querySelector('footer');
+const viewportWidth = document.querySelector('#viewport-width');
 
-const mobileViewport = window.matchMedia('(max-width: 384px)');
+const mobileViewport = window.matchMedia('(max-width: 3397px)');
+
+function updateViewportWidth(){
+    viewportWidth.textContent = `Window width: ${window.innerWidth}px`;
+}
+
+updateViewportWidth();
+window.addEventListener('resize', updateViewportWidth);
 
 let allocations = [];
 loadData();
@@ -93,14 +101,14 @@ function liveFormatted(input){
         const value = editValue(input.value);
         const num = parseNumericInput(value);
         if(value.length && num !== null){
-            if(value.length > 6) {
-                input.style.setProperty('font-size', 'small', 'important');     //to set important, 'style.fontSize' doesn't work, use 'setProperty'.
+            if(value.length > 7 && window.innerWidth <= 397) {
+                input.style.setProperty('font-size', '90%', 'important');     //to set important, 'style.fontSize' doesn't work, use 'setProperty'.
             }else{
                 input.style.setProperty('font-size', 'medium', 'important');
             }
             
-            if(value.length > 8){
-                input.style.setProperty('font-size', 'x-small', 'important');
+            if(value.length > 8 && window.innerWidth <= 397){
+                input.style.setProperty('font-size', '80%', 'important');
             }
 
             const dongValue = formatVND(num);
@@ -318,6 +326,18 @@ function loadData(){
 
         if(originalBudget.amount > 0){
             originalAmountInput.value = formatVND(originalBudget.amount);
+            // const value = editValue(originalBudget);
+
+            // if(value.length >= 8 && window.innerWidth <= 397){
+            //     originalAmountInput.style.setProperty('font-size', '80%', 'important');
+            // }
+
+            // if(value.length > 7 && window.innerWidth <= 397) {
+            //     originalAmountInput.style.setProperty('font-size', 'x-small', 'important');     //to set important, 'style.fontSize' doesn't work, use 'setProperty'.
+            // }else{
+            //     originalAmountInput.style.setProperty('font-size', 'x-small', 'important');
+            // }
+
             originalAmountInput.disabled = true;
             calculations();
             setButtonIcon(originalAmountButton, true);
