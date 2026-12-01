@@ -334,7 +334,7 @@ function loadData(){
 
         if(originalBudget.amount > 0){
             originalAmountInput.value = formatVND(originalBudget.amount);
-            
+
             // const value = editValue(originalBudget);
 
             // if(value.length >= 8 && window.innerWidth <= 397){
