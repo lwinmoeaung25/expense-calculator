@@ -119,7 +119,7 @@ body{
 
 #first-circle, .circle-button{
     position:absolute;
-    right:7%;
+    right:2.5%;
     cursor:pointer;
     color:var(--primary-deep);
 }
@@ -135,7 +135,7 @@ body{
     padding:0;
     border:0;
     outline:0;
-    background:transparent;
+    /* background-color:#726770; */
     color:var(--primary-deep);
     box-shadow:none;
     line-height:1;
@@ -209,8 +209,8 @@ span{
 }
 
 .fDiv input:focus, .original-amount:focus{
-    border:1px solid #bd7ea0;
-    transition:border 0.2s ease-in-out;
+    border:1.5px solid #bd7ea0;
+    transition:border 0.2s ease-out;
 }
 
 .expense-list .input-box:first-child{
@@ -291,6 +291,16 @@ span{
     .second{
         max-width:66%;
     }
+    /* .second .category:first-child{
+        padding-right:12px !important;
+    }
+    .second .category:nth-child(2){
+        padding-right:12px !important;
+        padding-left:12px !important;
+    }
+    .second .category:nth-child(3){
+        padding-left:12px !important;
+    } */
     .footer p{
         font-size: large !important;
     }
