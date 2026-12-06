@@ -398,15 +398,7 @@ function loadData(){
                 liveFormatted(input);
                 
                 expenseList.scrollTop = expenseList.scrollHeight;
-                const inputs = expenseList.querySelectorAll('input.spent-amount');
-                console.log(expenseList.clientHeight);
-                if(expenseList.clientHeight >= 148){
-                    if(window.innerWidth <= 767){
-                        inputs.forEach(input => input.style.width = '98%');
-                    }else{
-                        inputs.forEach(input => input.style.width = '96%');
-                    }
-                }
+                adjustExpenseListLayout(expenseList);
             })
 
             if(Array.isArray(cate.expense) && !cate.expense.length){
@@ -478,34 +470,36 @@ function addNewInput(){
             expenseLists[index].scrollTop = expenseLists[index].scrollHeight;
 
             const expenseList = button.previousElementSibling;
-            const inputs = expenseList.querySelectorAll('input.spent-amount');
-            const circleButtons = expenseList.querySelectorAll('button.circle-button');
-            console.log(expenseList.clientHeight);
-            
-            if(expenseList.clientHeight >= 148){
-                if(window.innerWidth < 492){
-                    inputs.forEach(input => input.style.width = '98%');
-                    circleButtons.forEach(button => button.style.right = '5%');
-                }else if(window.innerWidth < 600 && window.innerWidth > 480){
-                    inputs.forEach(input => input.style.width = '98%');
-                    circleButtons.forEach(button => button.style.right = '5%');
-                }else if(window.innerWidth < 768 && window.innerWidth > 600){
-                    inputs.forEach(input => input.style.width = '98%');
-                    circleButtons.forEach(button => button.style.right = '4%');
-                }else if(window.innerWidth < 840 && window.innerWidth > 768){
-                    inputs.forEach(input => input.style.width = '98%');
-                    circleButtons.forEach(button => button.style.right = '7%');
-                }else if(window.innerWidth < 1280 && window.innerWidth > 1024){
-                    inputs.forEach(input => input.style.width = '97%');
-                    circleButtons.forEach(button => button.style.right = '5%');
-                }else{
-                    console.log(circleButtons);
-                    inputs.forEach(input => input.style.width = '97%');
-                    circleButtons.forEach(button => button.style.right = '5%');
-                }
-            }
+            adjustExpenseListLayout(expenseList);
         })
     })
+}
+
+function adjustExpenseListLayout(element){
+    const inputs = element.querySelectorAll('input.spent-amount');
+    const circleButtons = element.querySelectorAll('button.circle-button');
+    
+    if(element.clientHeight >= 148){
+        if(window.innerWidth < 492){
+            inputs.forEach(input => input.style.width = '98%');
+            circleButtons.forEach(button => button.style.right = '5%');
+        }else if(window.innerWidth < 600 && window.innerWidth > 480){
+            inputs.forEach(input => input.style.width = '98%');
+            circleButtons.forEach(button => button.style.right = '5%');
+        }else if(window.innerWidth < 768 && window.innerWidth > 600){
+            inputs.forEach(input => input.style.width = '98%');
+            circleButtons.forEach(button => button.style.right = '4%');
+        }else if(window.innerWidth < 840 && window.innerWidth > 768){
+            inputs.forEach(input => input.style.width = '98%');
+            circleButtons.forEach(button => button.style.right = '7%');
+        }else if(window.innerWidth < 1280 && window.innerWidth > 1024){
+            inputs.forEach(input => input.style.width = '97%');
+            circleButtons.forEach(button => button.style.right = '5%');
+        }else{
+            inputs.forEach(input => input.style.width = '97%');
+            circleButtons.forEach(button => button.style.right = '5%');
+        }
+    }
 }
 
 function updateTotal(){
