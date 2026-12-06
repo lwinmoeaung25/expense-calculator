@@ -246,16 +246,23 @@ span{
     color:var(--primary-deep);
     background-color:#ffe7f0;
     border-radius:7px;
-    padding:8px 14px;
+    padding:11px 13px;
     margin-top:7px;
     font-weight:700;
     letter-spacing:0.02em;
-    transition:all 0.2s ease;
     font-size:small;
+    transition:transform 0.2s ease, background-color 0.2s ease;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
 }
 
 .add-expense-button:hover{
     background-color:#fcdce8;
+}
+
+.add-expense-button:active{
+    transform-origin:center top;
+    transform:scale(0.97);
 }
 
 .sDiv input{
@@ -348,9 +355,6 @@ span{
     }
     .fDiv, .sDiv{
         font-size:small;
-    }
-    .add-expense-button{
-        padding:5px 7px;
     }
     .footer p{
         font-size:medium !important;
