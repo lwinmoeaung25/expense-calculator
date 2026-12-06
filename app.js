@@ -21,12 +21,12 @@ const viewportWidth = document.querySelector('#viewport-width');
 
 const mobileViewport = window.matchMedia('(max-width: 397px)');
 
-// function updateViewportWidth(){
-//     viewportWidth.textContent = `Window width: ${window.innerWidth}px`;
-// }
+function updateViewportWidth(){
+    viewportWidth.textContent = `Window width: ${window.innerWidth}px`;
+}
 
-// updateViewportWidth();
-// window.addEventListener('resize', updateViewportWidth);
+updateViewportWidth();
+window.addEventListener('resize', updateViewportWidth);
 
 let allocations = [];
 loadData();
