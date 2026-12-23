@@ -480,25 +480,22 @@ function adjustExpenseListLayout(element){
     const circleButtons = element.querySelectorAll('button.circle-button');
     
     if(element.clientHeight >= 148){
-        if(window.innerWidth < 492){
-            inputs.forEach(input => input.style.width = '98%');
-            circleButtons.forEach(button => button.style.right = '5%');
-        }else if(window.innerWidth < 600 && window.innerWidth > 480){
-            inputs.forEach(input => input.style.width = '98%');
-            circleButtons.forEach(button => button.style.right = '5%');
-        }else if(window.innerWidth < 768 && window.innerWidth > 600){
-            inputs.forEach(input => input.style.width = '98%');
-            circleButtons.forEach(button => button.style.right = '4%');
-        }else if(window.innerWidth < 840 && window.innerWidth > 768){
-            inputs.forEach(input => input.style.width = '98%');
-            circleButtons.forEach(button => button.style.right = '7%');
-        }else if(window.innerWidth < 1280 && window.innerWidth > 1024){
-            inputs.forEach(input => input.style.width = '97%');
-            circleButtons.forEach(button => button.style.right = '5%');
-        }else{
-            inputs.forEach(input => input.style.width = '97%');
-            circleButtons.forEach(button => button.style.right = '5%');
+        const width = window.innerWidth;
+        let inputWidth = '97%';
+        let buttonRight = '5%';
+
+        if(width < 600){
+            inputWidth = '98%';
+        }else if(width < 768){
+            inputWidth = '98%';
+            buttonRight = '4%';
+        }else if(width < 840){
+            inputWidth = '98%';
+            buttonRight = '7%';
         }
+
+        inputs.forEach(input => input.style.width = inputWidth);
+        circleButtons.forEach(button => button.style.right = buttonRight);
     }
 }
 
