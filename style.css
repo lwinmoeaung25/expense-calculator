@@ -85,7 +85,7 @@ body{
 }
 
 .first{
-    padding:7px 7px;
+    padding:9px 15px;
     font-family: Arial, Helvetica, sans-serif;
     background:linear-gradient(180deg, #ffffffb3, #f9f0f4e6);
     border:1px solid #8f3a681f;
@@ -110,16 +110,16 @@ body{
     width:175px;
     border:1px solid #8f3a6826;
     outline:0;
-    font-size:x-large;
-    border-radius:2px;
-    padding:3px 6px;
+    font-size:large;
+    border-radius:5px;
+    padding:5px 6px;
     background:var(--bg-page);
     color:var(--primary-deep);
 }
 
 #first-circle, .circle-button{
     position:absolute;
-    right:2.5%;
+    right:2.7%;
     cursor:pointer;
     color:var(--primary-deep);
 }
@@ -135,7 +135,6 @@ body{
     padding:0;
     border:0;
     outline:0;
-    /* background-color:#726770; */
     color:var(--primary-deep);
     box-shadow:none;
     line-height:1;
