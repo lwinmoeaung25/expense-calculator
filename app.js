@@ -31,11 +31,11 @@ window.addEventListener('resize', updateViewportWidth);
 let allocations = [];
 loadData();
 
-setTimeout(() => {
-    loadingScreen.style.opacity = 0;
-    loadingScreen.style.display = 'none';
-    mainScreen.style.opacity = 1;
-}, 1500);
+// setTimeout(() => {
+//     loadingScreen.style.opacity = 0;
+//     loadingScreen.style.display = 'none';
+//     mainScreen.style.opacity = 1;
+// }, 1500);
 
 liveFormatted(originalAmountInput);
 spentInputs.forEach((input) => {
