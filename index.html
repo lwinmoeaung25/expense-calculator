@@ -26,7 +26,7 @@
             <div class="row text-center">
                 <div class="col" id="heading">
                     <h1 class="mb-2 fw-bold">EXPENSE CALCULATOR</h1>
-                    <p>Manage your monthly budget with ease</p>
+                    <p class="text-muted">Manage your monthly budget with ease</p>
                 </div>
             </div>
         </div>
@@ -47,6 +47,11 @@
             </nav>
         </aside>
         <section id="home" class="d-flex align-items-center dashboard-content">
+            <dialog id="modal" class="rounded-3">
+                <h4 class="text-center">Enter your balance</h4>
+                <input type="text" class="balance-amount rounded-2 mb-3 mt-4 py-2 px-2">
+                <button class="btn dialog-enter-button">Enter</button>
+            </dialog>
             <div class="container p-5">
                 <div class="row mb-5">    
                     <div class="col header">
@@ -58,22 +63,22 @@
                     <div class="col px-0">
                         <div class="">
                             <p class="mb-2">Total Balance (đ)</p>
-                            <input type="text" class="original-amount rounded-2" value="1.000.000 đ" placeholder="0 đ"/>
+                            <input type="text" class="original-amount rounded-2" value="" placeholder="0 đ"/>
                         </div>
                     </div>
                     <div class="col">
                         <div class="d-flex justify-content-around align-items-end h-100">
                             <div class="spent">
                                 <p class="">Spent</p>
-                                <p class="fw-bold">41.122 đ</p>
+                                <p class="fw-bold"><span class="total-spent">0 đ</span></p>
                             </div>
                             <div class="saved">
                                 <p class="">Saved</p>
-                                <p class="fw-bold">300.00 đ</p>
+                                <p class="fw-bold"><span>0</span> đ</p>
                             </div>
                             <div class="left-to-use">
                                 <p class="">Left to use</p>
-                                <p class="fw-bold fs-2">658.878 đ</p>
+                                <p class="fw-bold fs-2"><span class="total-remaining">0 đ</span></p>
                             </div>
                         </div>
                     </div>
@@ -81,20 +86,20 @@
 
                 <div class="row rounded-3 my-4 second gap-3">
                     <div class="col px-0">
-                        <section class="need border border-1 py-3 px-3 rounded-3">
+                        <section id="need" class="border border-1 py-3 px-3 rounded-3">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <h6 class="mb-1 fw-bold">Needs</h6>
-                                <p class="amount bg-success-subtle text-success px-2 rounded-4">50% . 500.00 đ</p>
+                                <p class="expense-split-item bg-success-subtle text-success px-2 rounded-4">50% . <span class="amount">0 đ</span></p>
                             </div>
                             <div class="sDiv rounded-3 mb-2">
                                 <p class="text-start text-muted">Remaining</p>
-                                <h2 class="remaining-amount">478.878 đ</h2>
+                                <h2 class="remaining-amount">0 đ</h2>
                             </div>
                             <div class="mb-4">
                                 <div id="progress-bar">
                                     <div id="progress-item"></div>
                                 </div>
-                                <small class="text-muted">21.122 đ of 500.000 đ spent 4%</small>
+                                <small class="text-muted">0 đ of 0 đ spent 0%</small>
                             </div>
                             <div class="d-flex flex-column gap-2">
                                 <input type="text" value="" placeholder="Amount (đ)" class="rounded-3 outline-0 py-2 px-2 spent-amount" />
@@ -102,58 +107,70 @@
                                 <button type="button" class="py-2 px-2 fw-bold add-expense-button">
                                     + Add Money
                                 </button>
+                                <hr />
+                                <div class="expense-list">
+                                    <!-- new expense goes here -->
+                                </div>
                             </div>
                         </section>
                     </div>
 
                     <div class="col px-0">
-                        <section class="need border border-1 py-3 px-3 rounded-3">
+                        <section id="want" class="border border-1 py-3 px-3 rounded-3">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <h6 class="mb-1 fw-bold">Wants</h6>
-                                <p class="amount bg-success-subtle text-success px-2 rounded-4">30% . 300.00 đ</p>
+                                <p class="expense-split-item bg-success-subtle text-success px-2 rounded-4">30% . <span class="amount">0 đ</span></p>
                             </div>
                             <div class="sDiv rounded-3 mb-2">
                                 <p class="text-start text-muted">Remaining</p>
-                                <h2 class="remaining-amount">478.878 đ</h2>
+                                <h2 class="remaining-amount">0 đ</h2>
                             </div>
                             <div class="mb-4">
                                 <div id="progress-bar">
                                     <div id="progress-item"></div>
                                 </div>
-                                <small class="text-muted">21.122 đ of 500.000 đ spent 4%</small>
+                                <small class="text-muted">0 đ of 0 đ spent 0%</small>
                             </div>
                             <div class="d-flex flex-column gap-2">
                                 <input type="text" value="" placeholder="Amount (đ)" class="rounded-3 outline-0 py-2 px-2 spent-amount" />
                                 <input type="text" value="" placeholder="Note (optional)" class="rounded-3 outline-0 py-2 px-2 note-box" />
-                                <button type="button" class="border border-2 py-2 px-2 fw-bold add-expense-button">
+                                <button type="button" class="py-2 px-2 fw-bold add-expense-button">
                                     + Add Money
                                 </button>
+                                <hr />
+                                <div class="expense-list">
+                                    <!-- new expense goes here -->
+                                </div>
                             </div>
                         </section>
                     </div>
 
                     <div class="col px-0">
-                        <section class="need border border-1 py-3 px-3 rounded-3">
+                        <section id="save" class="border border-1 py-3 px-3 rounded-3">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h6 class="mb-1 fw-bold">Needs</h6>
-                                <p class="amount bg-success-subtle text-success px-2 rounded-4">20% . 200.00 đ</p>
+                                <h6 class="mb-1 fw-bold">Saved</h6>
+                                <p class="expense-split-item bg-success-subtle text-success px-2 rounded-4">20% . <span class="amount">0 đ</span></p>
                             </div>
                             <div class="sDiv rounded-3 mb-2">
                                 <p class="text-start text-muted">Remaining</p>
-                                <h2 class="remaining-amount">478.878 đ</h2>
+                                <h2 class="remaining-amount">0 đ</h2>
                             </div>
                             <div class="mb-4">
                                 <div id="progress-bar">
                                     <div id="progress-item"></div>
                                 </div>
-                                <small class="text-muted">21.122 đ of 500.000 đ spent 4%</small>
+                                <small class="text-muted">0 đ of 0 đ spent 4%</small>
                             </div>
                             <div class="d-flex flex-column gap-2">
                                 <input type="text" value="" placeholder="Amount (đ)" class="rounded-3 outline-0 py-2 px-2 spent-amount" />
                                 <input type="text" value="" placeholder="Note (optional)" class="rounded-3 outline-0 py-2 px-2 note-box" />
-                                <button type="button" class="border border-2 py-2 px-2 fw-bold add-expense-button">
+                                <button type="button" class="py-2 px-2 fw-bold add-expense-button">
                                     + Add Money
                                 </button>
+                                <hr />
+                                <div class="expense-list">
+                                    <!-- new expense goes here -->
+                                </div>
                             </div>
                         </section>
                     </div>
@@ -163,7 +180,7 @@
     </main>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.min.js" integrity="sha512-e4zOZ7FnTZI7kJRWkYI2JKl3+U1FbaFBGa6dOOO6uzKg78sRp48AqLVMpOPjezjoSn4M8RsrbBAvQclR3x7riA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <!-- <script src="./data.js"></script>
-    <script src="./app.js"></script> -->
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
 </body>
 </html>

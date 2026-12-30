@@ -6,9 +6,9 @@
 
 :root{
     --bg-page: #ffff;
-    --primary: #060706;
-    --secondary: #105749;
-    --text: #4d3b48;
+    --primary: #0f4f42;
+    --secondary: #0a3f34;
+    --text: #060706;
     --muted: #726770;
     --shadow-soft: 0 18px 40px #6e4e5e1f;
     --shadow-card: 0 10px 25px #382a3014;
@@ -30,7 +30,7 @@
 
 body{
     max-height:100vh;
-    color:var(--primary);
+    color:var(--text);
     background-color:var(--bg-page);
     /* overflow-x:hidden; */
     /* overflow-y:hidden; */
@@ -40,18 +40,73 @@ body{
     display:none;
 }
 
+#load{
+    position:fixed;
+    background-color:var(--bg-page);
+    inset:0;
+    z-index:3;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:opacity .4s;
+    color:var(--text);
+}
+
 #main{
     display:flex;
     min-height:100vh;
+    opacity:0;
+    position:relative;
+}
+
+#modal{
+    width:250px;
+    border:0;
+    outline:0;
+    padding:25px 20px;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    z-index:50;
+    color:var(--text);
+    background-color:var(--bg-page);
+}
+
+#modal[open]{
+    animation: modalEntrance 0.2s ease-in-out;
+    filter:none !important;
+}
+
+#modal::backdrop{
+    background: rgba(19, 25, 54, 0.35);
+}
+
+#modal input, #modal button{
+    width:100%;
+}
+
+#modal input{
+    font-weight:bold;
+}
+
+#modal button{
+    background-color:var(--primary);
+    color:var(--bg-page);
+}
+
+#modal button:hover{
+    background-color:var(--secondary);
 }
 
 .header{
-    color:var(--secondary);
+    color:var(--primary);
 }
 
-p.amount{
+.expense-split-item{
     font-size:small;
     font-weight:bold;
+    padding:2px 0;
 }
 
 .original-amount{
@@ -63,22 +118,29 @@ p.amount{
     transition:border-color 0.2s ease-out, border-width 0.2s ease-out;
 }
 
-.spent-amount, .note-box{
+#modal input,
+.spent-amount,
+.note-box{
     border:1px solid var(--bs-border-color, #dee2e6);
     transition:border-color 0.2s ease-out, border-width 0.2s ease-out;
 }
 
-.spent-amount:focus, .original-amount:focus, .note-box:focus{
-    border:1.5px solid var(--secondary);
+#modal input:focus,
+.spent-amount:focus,
+.original-amount:focus,
+.note-box:focus{
+    border:1.5px solid var(--primary);
     outline:none;
     box-shadow:none;
 }
 
 .left-to-use{
-    color:var(--secondary);
+    color:var(--primary);
 }
 
-.spent, .saved, .left-to-use{
+.spent,
+.saved, 
+.left-to-use{
     text-box-trim: trim-both;
     text-box-edge: cap alphabetic;
 }
@@ -104,9 +166,9 @@ p.amount{
 .add-expense-button{
     outline:0;
     border:0;
-    transition:transform 0.2s ease, background-color 0.2s ease;
-    text-box-trim: trim-both;
-    background-color:var(--secondary);
+    transition:transform 0.2s ease, 
+    background-color 0.2s ease;
+    background-color:var(--primary);
     color:var(--bg-page);
     border-radius:7px;
 }
@@ -114,6 +176,19 @@ p.amount{
 .add-expense-button:hover{
     background-color:#1c8f78;
     color:var(--bg-page);
+}
+
+hr{
+    height:1px;
+    background-color:var(--muted);
+    width:100%;
+    margin:5px 0;
+}
+
+.delete-button{
+    font-size:10px;
+    margin-left:13px;
+    color:black;
 }
 
 .sidebar{
@@ -142,7 +217,7 @@ p.amount{
 .sidebar .nav-link.active,
 .sidebar .nav-link[aria-current="page"]{
     color:#f8f9fa;
-    background:var(--secondary);
+    background:var(--primary);
     outline:0;
     box-shadow:none;
     font-weight:bold;
