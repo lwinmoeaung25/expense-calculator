@@ -52,6 +52,10 @@ body{
     color:var(--text);
 }
 
+#heading h1{
+    color:var(--primary);
+}
+
 #main{
     display:flex;
     min-height:100vh;
@@ -156,10 +160,10 @@ body{
 #progress-item{
     height:5px;
     border-radius:13px;
-    background-color:#00df82;
+    background-color:var(--secondary);
     position:absolute;
-    top:3px;
-    left:3.5px;
+    top:0;
+    left:0;
     transition:all .5s linear;
 }
 

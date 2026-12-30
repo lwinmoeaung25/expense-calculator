@@ -21,7 +21,7 @@
 <body>
     <output id="viewport-width" aria-live="polite"></output>
 
-    <!-- <section id="load">
+    <section id="load">
         <div class="container mt-4">
             <div class="row text-center">
                 <div class="col" id="heading">
@@ -30,14 +30,14 @@
                 </div>
             </div>
         </div>
-    </section> -->
+    </section>
 
     <main id="main">
-        <aside class="sidebar border border-1" aria-labelledby="sidebar-title">
+        <aside class="sidebar border-end" aria-labelledby="sidebar-title">
             <div class="container-fluid mb-5">
                 <a class="navbar-brand fw-bold" href="#">
-                <i class="fa-solid fa-money-bills fa-width-auto" style="color: hsl(168, 69%, 20%);"></i>
-                    Expense
+                    <i class="fa-solid fa-money-bills fa-width-auto me-2" style="color: hsl(168, 69%, 20%);"></i>
+                    Expense Calculator
                 </a>
             </div>
             <nav class="nav flex-column gap-3" aria-label="Sidebar navigation">
@@ -74,7 +74,7 @@
                             </div>
                             <div class="saved">
                                 <p class="">Saved</p>
-                                <p class="fw-bold"><span>0</span> đ</p>
+                                <p class="fw-bold"><span class="total-saved">0 đ</span></p>
                             </div>
                             <div class="left-to-use">
                                 <p class="">Left to use</p>
@@ -105,7 +105,7 @@
                                 <input type="text" value="" placeholder="Amount (đ)" class="rounded-3 outline-0 py-2 px-2 spent-amount" />
                                 <input type="text" value="" placeholder="Note (optional)" class="rounded-3 outline-0 py-2 px-2 note-box" />
                                 <button type="button" class="py-2 px-2 fw-bold add-expense-button">
-                                    + Add Money
+                                    Add Money
                                 </button>
                                 <hr />
                                 <div class="expense-list">
@@ -135,7 +135,7 @@
                                 <input type="text" value="" placeholder="Amount (đ)" class="rounded-3 outline-0 py-2 px-2 spent-amount" />
                                 <input type="text" value="" placeholder="Note (optional)" class="rounded-3 outline-0 py-2 px-2 note-box" />
                                 <button type="button" class="py-2 px-2 fw-bold add-expense-button">
-                                    + Add Money
+                                    Add Money
                                 </button>
                                 <hr />
                                 <div class="expense-list">
@@ -165,7 +165,7 @@
                                 <input type="text" value="" placeholder="Amount (đ)" class="rounded-3 outline-0 py-2 px-2 spent-amount" />
                                 <input type="text" value="" placeholder="Note (optional)" class="rounded-3 outline-0 py-2 px-2 note-box" />
                                 <button type="button" class="py-2 px-2 fw-bold add-expense-button">
-                                    + Add Money
+                                    Add Money
                                 </button>
                                 <hr />
                                 <div class="expense-list">

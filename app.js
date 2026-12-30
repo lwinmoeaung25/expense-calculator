@@ -18,13 +18,16 @@ const addExpenseButton = document.querySelectorAll('.add-expense-button');
 
 
 let allocations = [];
-// loadData();
+loadData();
 
 setTimeout(() => {
-    // loadingScreen.style.opacity = 0;
-    // loadingScreen.style.display = 'none';
+    loadingScreen.style.opacity = 0;
+    loadingScreen.style.display = 'none';
     mainScreen.style.opacity = 1;
-    dialog.showModal();
+
+    if(originalBudget.amount === 0){
+        dialog.showModal();
+    }
 }, 1500);
 
 liveFormatted(balanceAmount);
@@ -33,12 +36,9 @@ enterButton.addEventListener('click', () => {
     if(originalAmount){
         dialog.close();
         originalBudget.amount = parseNumericInput(editValue(originalAmount));   //save in data.js
-        console.log(originalBudget);
         
         originalAmountInput.value = formatVND(originalBudget.amount);   //render in input
         calculations();
-
-        
     }else{
         balanceAmount.focus();
     }
@@ -127,59 +127,32 @@ function liveFormatted(input){
     })
 }
 
-// originalAmountInput.addEventListener('keydown', (event) => {
-    
-//     if(event.key = 'Enter'){
-//         const value = parseNumericInput(editValue(originalAmountInput.value));
-//         console.log(value);
-//         if(value && originalBudget.amount !== value){
-//             originalBudget.amount = value;
-//         }
-        
-//     }
-
-//     const sections = document.querySelectorAll('section');
-    
-//     if(value){
-//         if(originalBudget.amount !== value){
-//             originalBudget.amount = value;
-//             siblingInput.disabled = true;
-//             setButtonIcon(button, true);
-
-//             warningText.textContent = '';
-//             siblingInput.style.borderColor = '';
-            
-//             calculations();
-//             saveData();
-
-//             sections.forEach(section => {
-//                 updateSection(section);
-//             })
-//         }else{
-//             siblingInput.disabled = true;
-//             originalBudget.amount = value;
-            
-//             calculations();
-//             saveData();
-    
-//             siblingInput.value = formatVND(value);
-//             setButtonIcon(button, true);
-
-//             warningText.textContent = '';
-//             siblingInput.style.borderColor = '';
-    
-//             updateTotal();
-//         }
-//     }else{
-//         siblingInput.focus();
-//         siblingInput.value = '';
-//     }
-// })
+originalAmountInput.addEventListener('keyup', (event) => {
+    if(event.key === 'Enter'){       
+        const value = parseNumericInput(editValue(originalAmountInput.value));
+        if(value && originalBudget.amount !== value){
+            originalBudget.amount = value;
+            calculations();
+        }
+    }else{
+        return;        
+    } 
+})
 
 function calculations(){
-    const numberValue = editValue(originalAmountInput.value);
-    allocations = calculateAllocations(numberValue);
+    const numberValue = parseNumericInput(editValue(originalAmountInput.value));
+    if(numberValue === null) return;
+
+    originalBudget.amount = numberValue;
+    allocations = calculateAllocations(originalBudget.amount);
     budgetAllocation(allocations);
+
+    data.forEach((category, index) => {
+        updateRemainingDisplay(category, remainingInputs[index]);
+    });
+
+    updateTotal();
+    saveData();
 }
 
 function calculateAllocations(value){
@@ -195,52 +168,25 @@ function budgetAllocation(allocations){
         data[index].allocation = amount;
         amountElements[index].textContent = formatVND(amount);
     })
-    console.log(data);
 }
 
-// function makeInputDisabled(button){
-//     const siblingInput = button.previousElementSibling;
-//     const section = button.closest("section");
-//     const icon = button.querySelector('i');
-
-//     if(icon.classList.contains('fa-circle-check')){
-//         siblingInput.disabled = false;
-//         siblingInput.value = editValue(siblingInput.value);
-
-//         setButtonIcon(button, false);
-//         siblingInput.focus();
-
-//         return;
-//     }
-    
-//     const value = editValue(siblingInput.value);
-//     if(value){
-//         if(originalAmountInput.disabled){
-//             siblingInput.disabled = true;
-//             setButtonIcon(button, true);
-//             updateSection(section);
-//         }else{
-//             originalAmountInput.style.borderColor = 'red';
-//             warningText.innerHTML = '<i class="fa-solid fa-exclamation"></i>' + 'Please enter your balance first.';
-//         }
-//     }else{
-//         siblingInput.focus();
-//         siblingInput.value = '';
-//     }
-// }
-
-function updateSection(section, spentAmount){
+function updateSection(section, spentAmount, noteValue){
     const remaining = section.querySelector(".remaining-amount");
     const sectionID = section.id;
-    
-    const category = data.find(cate => cate.category === sectionID);
-    category.expense.push(parseNumericInput(editValue(spentAmount)));
+    const expenseObject = {
+        amount: spentAmount,
+        note: noteValue
+    }
 
-    console.log(data);
+    const category = data.find(cate => cate.category === sectionID);
+    if (!category) return;
+
+    if (!Number.isSafeInteger(spentAmount) || spentAmount <= 0) return;
+
+    category.expense.push(expenseObject);
     updateRemainingDisplay(category, remaining);
+    updateTotal();
     saveData();
-    // updateTotal();
-    console.log(localStorage.getItem("expenseCalculator"));
 }
 
 function saveData(){
@@ -250,7 +196,8 @@ function saveData(){
             data: data.map(cate => {
                 return {
                     category: cate.category,
-                    expense: cate.expense
+                    expense: cate.expense,
+                    remaining: cate.remaining
                 }
             })
         };
@@ -261,250 +208,172 @@ function saveData(){
     }
 }
 
-// function loadData(){
-//     try{
-//         const getData = JSON.parse(localStorage.getItem('expenseCalculator'));
-//         const isValid = getData !== null &&
-//                         typeof getData === 'object' &&
-//                         !Array.isArray(getData) &&
-//                         Number.isSafeInteger(getData.budget) &&
-//                         getData.budget >= 0
+function loadData(){
+    try{
+        const saved = JSON.parse(localStorage.getItem('expenseCalculator'));
+        const isValid =
+            saved &&
+            typeof saved === 'object' &&
+            !Array.isArray(saved) &&
+            Number.isSafeInteger(saved.budget) &&
+            saved.budget >= 0 &&
+            Array.isArray(saved.data) &&
+            saved.data.length === data.length &&
+            saved.data.every((category, index) =>
+                category &&
+                category.category === data[index].category &&
+                Array.isArray(category.expense) &&
+                category.expense.every(ele =>
+                    ele &&
+                    typeof ele === 'object' &&
+                    Number.isSafeInteger(ele.amount) &&
+                    ele.amount > 0 &&
+                    typeof ele.note === 'string'
+                )
+            );
 
-//         if(!isValid) return ;
-        
-//         const saveCategories = getData.data;
+        if(!isValid) return;
 
-//         const allCategoriesValid = 
-//             Array.isArray(saveCategories) &&
-//             saveCategories.length === data.length &&
-//             saveCategories.every((cate, index) => 
-//                 cate &&
-//                 cate.category === data[index].category &&
-//                 Array.isArray(cate.expense) &&
-//                 cate.expense.every(value =>
-//                     Number.isSafeInteger(value) && value > 0
-//                 )
-//             );
-        
-//         if (!allCategoriesValid) {
-//             alert("Saved data is invalid. Starting with an empty budget.");
-//             return;
-//         }
-            
-//         originalBudget.amount = getData.budget;
+        originalBudget.amount = saved.budget;
+        saved.data.forEach((category, index) => {
+            data[index].expense = category.expense;
+        });
 
-//         saveCategories.forEach((cate, index) => {
-//             data[index].expense = cate.expense;
-//         })
+        if(originalBudget.amount > 0){
+            originalAmountInput.value = formatVND(originalBudget.amount);
+            calculations();
+        }
 
-//         if(originalBudget.amount > 0){
-//             originalAmountInput.value = formatVND(originalBudget.amount);
+        data.forEach((category) => {
+            const section = document.getElementById(category.category);
+            const expenseList = section.querySelector('.expense-list');
 
-//             // const value = editValue(originalBudget);
+            category.expense.forEach((ele) => {
+                const amount = ele.amount;
+                const note = ele.note;
 
-//             // if(value.length >= 8 && window.innerWidth <= 397){
-//             //     originalAmountInput.style.setProperty('font-size', '80%', 'important');
-//             // }
+                const expenseBox = document.createElement('div');
+                expenseBox.className = 'expense-box';
+                expenseBox.classList.add('d-flex', 'justify-content-between', 'mb-2', 'pb-2', 'border-bottom');
 
-//             // if(value.length > 7 && window.innerWidth <= 397) {
-//             //     originalAmountInput.style.setProperty('font-size', 'x-small', 'important');     //to set important, 'style.fontSize' doesn't work, use 'setProperty'.
-//             // }else{
-//             //     originalAmountInput.style.setProperty('font-size', 'x-small', 'important');
-//             // }
+                const noteText = document.createElement('p');
+                noteText.className = 'note-text';
+                noteText.textContent = note;
 
-//             originalAmountInput.disabled = true;
-//             calculations();
-//             setButtonIcon(originalAmountButton, true);
-//         }
+                const expenseText = document.createElement('p');
+                expenseText.className = 'expense-text';
+                expenseText.textContent = formatVND(amount);
 
-//         data.forEach((cate) => {
-//             const section = document.querySelector(`section.${cate.category}`);
-//             const expenseList = section.querySelector('.expense-list');
-//             const existingBoxes = expenseList.querySelectorAll('.input-box');
-//             const remainingInput = section.querySelector('.remaining-amount');
-//             const expenseArray = Array.isArray(cate.expense) ? cate.expense : [];
+                const icon = document.createElement('i');
+                icon.className = 'delete-button fa-solid fa-x';
+                icon.style.color = 'hsl(168, 69%, 20%)';
+                expenseText.append(icon);
+                expenseBox.append(noteText, expenseText);
+                expenseList.append(expenseBox);
+            });
 
-//             existingBoxes.forEach(box => {
-//                 const input = box.querySelector('.spent-amount');
-//                 if (input && input.value.trim() === '') box.remove(); 
-//             });
-            
-//             expenseArray.forEach((amount, index) => {
-//                 const inputBox = document.createElement('div');
-//                 inputBox.className = 'input-box';
-//                 inputBox.style.margin = '8px 0 0 0';
+            updateRemainingDisplay(
+                category,
+                section.querySelector('.remaining-amount')
+            );
+        });
 
-//                 const input = document.createElement('input');
-//                 input.type = "text";
-//                 input.className = "spent-amount";
-//                 input.classList.add('rounded-3', 'outline-0', 'fs-5');
-//                 input.placeholder  = '0 đ';
-
-//                 const button = document.createElement('button');
-//                 button.type = 'button';
-//                 button.className = 'btn circle-button';
-//                 button.dataset.confirmLabel = 'Confirm expense';
-//                 button.dataset.editLabel = 'Edit expense';
-//                 button.setAttribute('aria-label', button.dataset.editLabel);
-
-//                 const icon = document.createElement('i');
-//                 icon.className = 'fa-solid fa-circle-check';
-//                 icon.setAttribute('aria-hidden', 'true');
-//                 button.append(icon);
-
-//                 if(amount !== null && Number.isFinite(amount) && amount > 0){
-//                     input.value = formatVND(amount);
-//                     input.disabled = true;
-//                     input.dataset.expenseIndex = String(index);
-//                 }
-                
-//                 inputBox.append(input, button);
-//                 expenseList.append(inputBox);
-//                 liveFormatted(input);
-                
-//                 expenseList.scrollTop = expenseList.scrollHeight;
-//                 adjustExpenseListLayout(expenseList);
-//             })
-
-//             if(Array.isArray(cate.expense) && !cate.expense.length){
-//                 const inputBox = document.createElement('div');
-//                 inputBox.className = 'input-box';
-//                 inputBox.style.margin = '8px 0 0 0';
-
-//                 const input = document.createElement('input');
-//                 input.type = "text";
-//                 input.className = "spent-amount";
-//                 input.classList.add('rounded-3', 'outline-0', 'fs-5');
-//                 input.placeholder  = '0 đ';
-
-//                 const button = document.createElement('button');
-//                 button.type = 'button';
-//                 button.className = 'btn circle-button';
-//                 button.dataset.confirmLabel = 'Confirm expense';
-//                 button.dataset.editLabel = 'Edit expense';
-//                 button.setAttribute('aria-label', button.dataset.confirmLabel);
-
-//                 const icon = document.createElement('i');
-//                 icon.className = 'fa-regular fa-circle';
-//                 icon.setAttribute('aria-hidden', 'true');
-//                 button.append(icon);
-
-//                 inputBox.append(input, button);
-//                 expenseList.append(inputBox);
-//                 liveFormatted(input);
-//             }
-//             updateRemainingDisplay(cate, remainingInput);
-//         })
-//         updateTotal();
-//     }catch(error){
-//         alert('Unable to restore data.');
-//     }
-// }
+        updateTotal();
+    }catch(error){
+        alert('Unable to restore data.');
+    }
+}
 
 addNewExpense();
 function addNewExpense(){
     addExpenseButton.forEach((button, index) => {
-        button.addEventListener('click', (e) => {
+        button.addEventListener('click', () => {
             const input = button.parentElement.querySelector('.spent-amount');
             const section = button.closest("section");
+            const note = button.parentElement.querySelector('.note-box');
+            const amount = parseNumericInput(editValue(input.value));
+            const noteValue = note.value;
 
-            if(input.value){
-                const expenseBox = document.createElement('div');
-                expenseBox.className = 'expense-box';
-                expenseBox.classList.add('d-flex', 'justify-content-between', 'mb-2', 'pb-2', 'border-bottom');
-                
-                const noteText = document.createElement('p');
-                noteText.className = 'note-text';
-    
-                const expenseText = document.createElement('p');
-                expenseText.className = 'expense-text';
-    
-                const icon = document.createElement('i');
-                icon.className = 'delete-button';
-                icon.classList.add('fa-solid', 'fa-x')
-                icon.style.color = 'hsl(168, 69%, 20%)';
-
-                const note = button.parentElement.querySelector('.note-box');
-                const spentAmount = input.value;
-                const speantNote = note.value;
-    
-                if(note){
-                    noteText.textContent = speantNote;
-                }
-                expenseText.textContent = spentAmount;
-
-
-                input.value = '';
-                note.value = '';
-                expenseText.append(icon);
-                expenseBox.append(noteText, expenseText);
-    
-                expenseLists[index].append(expenseBox);
-                expenseLists[index].scrollTop = expenseLists[index].scrollHeight;
-                updateSection(section, spentAmount);
-    
-                // const expenseList = button.previousElementSibling;
-                // adjustExpenseListLayout(expenseList);
-            }else{
+            if(amount === null){
                 input.focus();
+                return;
             }
+
+            if(originalBudget.amount === 0){
+                dialog.showModal();
+                return;
+            }
+
+            const expenseBox = document.createElement('div');
+            expenseBox.className = 'expense-box';
+            expenseBox.classList.add('d-flex', 'justify-content-between', 'mb-2', 'pb-2', 'border-bottom');
+
+            const noteText = document.createElement('p');
+            noteText.className = 'note-text';
+            noteText.textContent = noteValue;
+
+            const expenseText = document.createElement('p');
+            expenseText.className = 'expense-text';
+            expenseText.textContent = formatVND(amount);
+
+            const icon = document.createElement('i');
+            icon.className = 'delete-button fa-solid fa-x';
+            icon.style.color = 'hsl(168, 69%, 20%)';
+
+            if(section.id === 'save'){
+                const totalSaved = document.querySelector('.total-saved');
+                totalSaved.textContent = formatVND(amount);
+            }
+
+            expenseText.append(icon);
+            expenseBox.append(noteText, expenseText);
+
+            expenseLists[index].append(expenseBox);
+            expenseLists[index].scrollTop = expenseLists[index].scrollHeight;
+            updateSection(section, amount, noteValue);
+
+            input.value = '';
+            note.value = '';
         })
     })
 }
 
-// function adjustExpenseListLayout(element){
-//     const inputs = element.querySelectorAll('input.spent-amount');
-//     const circleButtons = element.querySelectorAll('button.circle-button');
-    
-//     if(element.clientHeight >= 148){
-//         const width = window.innerWidth;
-//         let inputWidth = '97%';
-//         let buttonRight = '5%';
-
-//         if(width < 600){
-//             inputWidth = '98%';
-//         }else if(width < 768){
-//             inputWidth = '98%';
-//             buttonRight = '4%';
-//         }else if(width < 840){
-//             inputWidth = '98%';
-//             buttonRight = '7%';
-//         }
-
-//         inputs.forEach(input => input.style.width = inputWidth);
-//         circleButtons.forEach(button => button.style.right = buttonRight);
-//     }
-// }
-
 // updateTotal();
 function updateTotal(){
-    let totalSpent = 0;
-    let totalRemaining = 0;
-    
-    for(const cate of data){
-        const spentAmount = cate.expense.reduce((sum, amount) => sum += amount, 0);
-        totalSpent += spentAmount;
+    const totalSpent = data.reduce((sum, category) => {
+        return sum + category.expense.reduce((categorySum, expense) => {
+            return categorySum + expense.amount;
+        }, 0);
+    }, 0);
 
-        if(cate.remaining === 0 && cate.expense.length > 0) continue;
-        
-        totalRemaining += cate.remaining === 0 ? cate.allocation : cate.remaining;
-        console.log(totalRemaining);
-    }
-    
+    const totalRemaining = data.reduce((sum, category) => {
+        if(category.expense.length === 0 && category.remaining === 0){
+            return sum + category.allocation;
+        }
+
+        return sum + category.remaining;
+    }, 0);
+
     totalSpentText.textContent = formatVND(totalSpent);
     totalRemainingText.textContent = formatVND(totalRemaining);
 }
 
 function updateRemainingDisplay(category, remaining){
-    const totalSpentPerSection = category
-        ? category.expense.reduce((sum, amount) => sum + amount, 0)
-        : 0;
+    const totalSpentPerSection = category.expense.reduce((sum, expense) => sum + expense.amount, 0);
     const remainingAmount = category.allocation - totalSpentPerSection;
     category.remaining = remainingAmount;
-    
     remaining.textContent = formatVND(category.remaining);
 
-    // alertOverBudget(remaining, remaining);
+    const section = remaining.closest('section');
+    const progressItem = section.querySelector('#progress-item');
+    const progressText = section.querySelector('small');
+    const spentPercent = category.allocation > 0
+        ? Math.round((totalSpentPerSection / category.allocation) * 100)
+        : 0;
+
+    progressItem.style.width = `${Math.min(Math.max(spentPercent, 0), 100)}%`;
+    progressText.textContent =
+        `${formatVND(totalSpentPerSection)} of ${formatVND(category.allocation)} spent ${spentPercent}%`;
 }
 
 // function alertOverBudget(remaining, remainingInput){
