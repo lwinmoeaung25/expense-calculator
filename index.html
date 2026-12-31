@@ -35,15 +35,24 @@
     <main id="main">
         <aside class="sidebar border-end" aria-labelledby="sidebar-title">
             <div class="container-fluid mb-5">
-                <a class="navbar-brand fw-bold" href="#">
+                <a class="navbar-brand fw-bold" href="#home">
                     <i class="fa-solid fa-money-bills fa-width-auto me-2" style="color: hsl(168, 69%, 20%);"></i>
                     Expense Calculator
                 </a>
             </div>
-            <nav class="nav flex-column gap-3" aria-label="Sidebar navigation">
-                <a class="nav-link active" href="#home" aria-current="page">Home</a>
-                <a class="nav-link" href="#history">History</a>
-                <a class="nav-link" href="#analytics">Analytics</a>
+            <nav class="nav flex-column gap-2" aria-label="Sidebar navigation">
+                <a class="nav-link active" href="#home" aria-current="page">
+                    <i class="fa-regular fa-house me-3" style="color: var(--bg-page)"></i>
+                    Home
+                </a>
+                <a class="nav-link" href="#history">
+                    <i class="fa-solid fa-clock-rotate-left me-3"></i>
+                    History
+                </a>
+                <a class="nav-link" href="#analytics">
+                    <i class="fa-solid fa-chart-pie me-3"></i>
+                    Analytics
+                </a>
             </nav>
         </aside>
         <section id="home" class="d-flex align-items-center dashboard-content">
@@ -56,10 +65,10 @@
                 <div class="row mb-5">    
                     <div class="col header">
                         <h4 class="fw-bold">50/30/20 budget</h4>
-                        <p class="text-muted">December 2026</p>
+                        <p class="text-muted">31 December 2026</p>
                     </div>
                 </div>
-                <div class="row border border-1 rounded-3 p-3 first-section">
+                <div class="row border border-1 rounded-3 p-3 first-section shadow-sm">
                     <div class="col px-0">
                         <div class="">
                             <p class="mb-2">Total Balance (đ)</p>
@@ -86,7 +95,7 @@
 
                 <div class="row rounded-3 my-4 second gap-3">
                     <div class="col px-0">
-                        <section id="need" class="border border-1 py-3 px-3 rounded-3">
+                        <section id="need" class="border border-1 py-3 px-3 rounded-3 shadow-sm">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <h6 class="mb-1 fw-bold">Needs</h6>
                                 <p class="expense-split-item bg-success-subtle text-success px-2 rounded-4">50% . <span class="amount">0 đ</span></p>
@@ -116,7 +125,7 @@
                     </div>
 
                     <div class="col px-0">
-                        <section id="want" class="border border-1 py-3 px-3 rounded-3">
+                        <section id="want" class="border border-1 py-3 px-3 rounded-3 shadow-sm">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <h6 class="mb-1 fw-bold">Wants</h6>
                                 <p class="expense-split-item bg-success-subtle text-success px-2 rounded-4">30% . <span class="amount">0 đ</span></p>
@@ -146,7 +155,7 @@
                     </div>
 
                     <div class="col px-0">
-                        <section id="save" class="border border-1 py-3 px-3 rounded-3">
+                        <section id="save" class="border border-1 py-3 px-3 rounded-3 shadow-sm">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <h6 class="mb-1 fw-bold">Saved</h6>
                                 <p class="expense-split-item bg-success-subtle text-success px-2 rounded-4">20% . <span class="amount">0 đ</span></p>

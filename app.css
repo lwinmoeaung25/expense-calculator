@@ -31,7 +31,7 @@
 body{
     max-height:100vh;
     color:var(--text);
-    background-color:var(--bg-page);
+    background-color:#fbfbfb;
     /* overflow-x:hidden; */
     /* overflow-y:hidden; */
 }
@@ -101,6 +101,14 @@ body{
 
 #modal button:hover{
     background-color:var(--secondary);
+}
+
+.first-section,
+.sidebar,
+#need,
+#want,
+#save{
+    background-color:var(--bg-page);
 }
 
 .header{
@@ -178,7 +186,7 @@ body{
 }
 
 .add-expense-button:hover{
-    background-color:#1c8f78;
+    background-color:var(--secondary);
     color:var(--bg-page);
 }
 
@@ -215,7 +223,14 @@ hr{
     padding:.75rem 1rem;
 }
 
-.sidebar .nav-link:hover,
+.sidebar .nav-link:hover{
+    color:#f8f9fa;
+    background:rgb(201, 201, 201);
+    outline:0;
+    box-shadow:none;
+    transition:all .3s ease-in;
+}
+
 .sidebar .nav-link:focus,
 .sidebar .nav-link:focus-visible,
 .sidebar .nav-link.active,
@@ -224,7 +239,7 @@ hr{
     background:var(--primary);
     outline:0;
     box-shadow:none;
-    font-weight:bold;
+    transition:all .3s ease-in;
 }
 
 .dashboard-content{
